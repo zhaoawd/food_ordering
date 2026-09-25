@@ -1,6 +1,7 @@
+import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { useEffect, useMemo, useState } from "react";
-import { Keyboard, StyleSheet, Text, TextInput, View } from "react-native";
+import { Keyboard, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import {
@@ -250,6 +251,18 @@ export default function Index() {
               value={prompt}
             />
           </ObservedView>
+          <Pressable
+            accessibilityLabel="调偏好"
+            accessibilityRole="button"
+            onPress={() => {
+              Keyboard.dismiss();
+              router.push("/preferences");
+            }}
+            style={styles.promptPreferences}
+            testID="home.ai_prompt.preferences"
+          >
+            <Ionicons color="#B94A00" name="options-outline" size={20} />
+          </Pressable>
           <ObservedPressable
             stableId="home.ai_prompt.submit"
             sourceRef={sourceRef}
@@ -513,6 +526,12 @@ const styles = StyleSheet.create({
     letterSpacing: 0,
   },
   hiddenText: { height: 0, opacity: 0, width: 0 },
+  promptPreferences: {
+    alignItems: "center",
+    height: 44,
+    justifyContent: "center",
+    width: 44,
+  },
   promptSubmit: {
     width: 35.7969,
     height: 36,
