@@ -1,3 +1,4 @@
+import appConfig from "@/app.json";
 import { router } from "expo-router";
 import { useEffect, useMemo, useState, useRef } from "react";
 import { Keyboard, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
@@ -206,7 +207,7 @@ export default function Index() {
             </Text>
           </ObservedPressable>
           <ObservedPressable
-            stableId="home.header.cart"
+            stableId={appConfig.expo.ios.infoPlist.AutophoneAppSymbolsL2.controls["ctrl.home.cart"].locator.identifier}
             sourceRef={sourceRef}
             observationRole="button"
             accessibilityLabel={`袋 ${cartCount}`}

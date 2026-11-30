@@ -10,7 +10,30 @@
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.autophone.foodorderingdemo.v2"
+      "bundleIdentifier": "com.autophone.foodorderingdemo.v2",
+      "infoPlist": {
+        "AutophoneAppSymbolsL2": {
+          "app": "food_ordering_v2",
+          "controls": {
+            "ctrl.home.cart": {
+              "kind": "button",
+              "scope": {
+                "screen_id": "home"
+              },
+              "locator": {
+                "kind": "ax_identifier",
+                "identifier": "home.header.cart",
+                "enabled_only": true,
+                "require_unique": true
+              },
+              "effects": {
+                "verbs": [],
+                "completeness": "exhaustive"
+              }
+            }
+          }
+        }
+      }
     },
     "android": {
       "adaptiveIcon": {
