@@ -182,10 +182,16 @@ final class FoodOrderingCandidateLoader {
                                       observedAt: DispatchTime.now().uptimeNanoseconds / 1_000_000),
           let files = Self.assetPaths(embedded: embedded, values: values),
           let bundle = Bundle.main.bundleIdentifier else { return nil }
-    let observation: [String: Any] = ["schema_version": "food-ordering-v2-native-launch/v1", "nonce": nonce, "pid": getpid(),
+    var observation: [String: Any] = ["schema_version": "food-ordering-v2-native-launch/v1", "nonce": nonce, "pid": getpid(),
             "session_id": session, "bundle_id": bundle, "runtime_version": runtime,
             "update_id": uuid.uuidString.lowercased(), "is_embedded": embedded,
             "launch_asset_path": launch.standardizedFileURL.path, "asset_files": files]
+#if os(iOS)
+    observation["foreground_active"] = UIApplication.shared.applicationState == .active &&
+      UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.contains { scene in
+        scene.activationState == .foregroundActive && scene.windows.contains { $0.isKeyWindow }
+      }
+#endif
     return observation.merging(rn) { _, actual in actual }
   }
 
