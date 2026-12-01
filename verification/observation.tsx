@@ -9,6 +9,7 @@ import {
 } from "react";
 import {
   LayoutChangeEvent,
+  Platform,
   Pressable,
   PressableProps,
   StyleProp,
@@ -203,6 +204,25 @@ function selectionReceiptPath(): string | null {
     : null;
 }
 
+async function bindForegroundSelection(selectionNonce: string): Promise<void> {
+  const dir = FileSystem.documentDirectory;
+  if (!isVerificationBuild || Platform.OS !== "ios" || !dir) return;
+  const path = dir + "autophone-foreground-session.json";
+  try {
+    const info = await FileSystem.getInfoAsync(path);
+    if (!info.exists || info.isDirectory || info.size > 2048) return;
+    const session = JSON.parse(await FileSystem.readAsStringAsync(path));
+    if (typeof session?.process_instance !== "string" ||
+        !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(session.process_instance)) return;
+    await writeObservationFile(dir + "autophone-foreground-selection.json", {
+      process_instance: session.process_instance, selection_nonce: selectionNonce,
+    });
+  } catch {
+    // The native reader refuses a missing acknowledgement for its current process.
+    console.warn("Autophone foreground selection acknowledgement unavailable");
+  }
+}
+
 export async function beginEvalObservationSession({
   mutationId,
   mutationEpoch: nextMutationEpoch,
@@ -228,6 +248,7 @@ export async function beginEvalObservationSession({
     const path = selectionReceiptPath();
     if (!path) throw new Error("Documents directory is unavailable");
     await writeObservationFile(path, receipt);
+    await bindForegroundSelection(selectionNonce);
   });
 }
 

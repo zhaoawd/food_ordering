@@ -52,15 +52,16 @@ test('a separate verification certificate changes the frozen runtime and the nat
 
 test('Expo SDK 53 prebuild emits distinct Clean Release and signed candidate iOS configurations', t => {
   const tmp = fixture(t);
-  const clean = product(tmp), shell = product(tmp);
+  const clean = product(tmp), shell = product(tmp), distribution = product(tmp);
   const pub = certificate(tmp, 'shell').cert;
   const runtime = configure(pub, shell);
   const env = { ...process.env, CI: '1', EXPO_OFFLINE: '1', EXPO_NO_TELEMETRY: '1', npm_config_cache: path.join(tmp, 'npm-cache') };
   const name = execFileSync('npm', ['pack', './node_modules/expo-template-bare-minimum', '--pack-destination', tmp, '--silent'],
     { cwd: root, env, encoding: 'utf8' }).trim();
-  for (const app of [clean, shell]) {
+  for (const app of [clean, shell, distribution]) {
+    const verify = app !== distribution;
     execFileSync(path.join(root, 'node_modules/.bin/expo'), ['prebuild', '--platform', 'ios', '--no-install',
-      '--template', path.join(tmp, name)], { cwd: app, env, stdio: 'pipe' });
+      '--template', path.join(tmp, name)], { cwd: app, env: { ...env, EXPO_PUBLIC_AUTOPHONE_VERIFICATION: verify ? '1' : '0' }, stdio: 'pipe' });
     const ios = path.join(app, 'ios');
     const target = fs.readdirSync(ios).map(n => path.join(ios, n)).find(n => fs.existsSync(path.join(n, 'AppDelegate.swift')));
     const info = plist.parse(fs.readFileSync(path.join(target, 'Info.plist'), 'utf8'));
@@ -72,7 +73,11 @@ test('Expo SDK 53 prebuild emits distinct Clean Release and signed candidate iOS
     assert.equal(swift.includes('Notification.Name("RCTInstanceDidLoadBundle")'), app === shell);
     assert.equal(swift.includes('registry.module(forName: "SourceCode")'), app === shell);
     assert.match(swift, /class AutophoneSceneDelegate/);
-    if (app === clean) {
+    assert.equal(info.AutophoneForegroundObservationProtocol, verify ? 'autophone-foreground/v1' : undefined);
+    assert.equal(swift.includes('AutophoneForegroundObservation.shared.bind(sceneWindow)'), verify);
+    assert.equal(swift.includes('class AutophoneForegroundMailbox'), verify);
+    if (app !== shell) {
+      assert.doesNotMatch(swift, /NWListener|import EXUpdates/);
       assert.equal(info.AutophoneCandidateLoaderProtocol, undefined);
       assert.equal(updates.EXUpdatesURL, undefined);
       assert.equal(updates.EXUpdatesCodeSigningCertificate, undefined);
@@ -100,3 +105,12 @@ test('Swift loader verifies the completed RN bundle, current session and signed 
       '-o', program], { cwd: tmp });
     execFileSync(program, [], { env: { ...process.env, DYLD_LIBRARY_PATH: tmp } });
   });
+
+test('verification foreground mailbox requires a live challenge and selection from the current process', t => {
+  const tmp = fixture(t);
+  const binary = path.join(tmp, 'foreground-mailbox');
+  execFileSync('swiftc', ['-module-cache-path', path.join(tmp, 'module-cache'),
+    path.join(root, 'verification/ForegroundObservation.swift'),
+    path.join(root, 'tests/foreground-observation/main.swift'), '-o', binary]);
+  execFileSync(binary, [tmp]);
+});

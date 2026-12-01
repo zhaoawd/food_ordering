@@ -1,3 +1,5 @@
+const fs = require('node:fs');
+const path = require('node:path');
 const { withAppDelegate, withInfoPlist } = require('@expo/config-plugins');
 
 const bootstrap = `#if os(iOS) || os(tvOS)
@@ -115,11 +117,27 @@ function migrateAppDelegate(contents, language) {
     .replace('  // Linking API', [sceneMethods, '  // Linking API'].join('\n')) + sceneDelegate;
 }
 module.exports = function withAutophoneSceneLifecycle(config) {
+  const foreground = process.env.EXPO_PUBLIC_AUTOPHONE_VERIFICATION === '1'
+    && config.ios?.bundleIdentifier === 'com.autophone.foodorderingdemo.v2';
   config = withAppDelegate(config, config => {
-    config.modResults.contents = migrateAppDelegate(config.modResults.contents, config.modResults.language);
+    let source = migrateAppDelegate(config.modResults.contents, config.modResults.language);
+    const binding = '    AutophoneForegroundObservation.shared.bind(sceneWindow)';
+    const anchor = '    window = sceneWindow';
+    if (foreground && !source.includes(binding)) {
+      if (source.split(anchor).length !== 2) throw new Error('Missing unique React Native scene window');
+      const native = fs.readFileSync(path.join(config.modRequest.projectRoot, 'verification/ForegroundObservation.swift'), 'utf8');
+      source = source.replace(anchor, [anchor, binding].join('\n')) + '\n' + native;
+    }
+    if (!foreground && source.includes(binding)) throw new Error('Verification foreground sampler in a distribution prebuild');
+    config.modResults.contents = source;
     return config;
   });
   return withInfoPlist(config, config => {
+    if (foreground) {
+      config.modResults.AutophoneForegroundObservationProtocol = 'autophone-foreground/v1';
+    } else if (config.modResults.AutophoneForegroundObservationProtocol !== undefined) {
+      throw new Error('Verification foreground marker in a distribution prebuild');
+    }
     const existing = config.modResults.UIApplicationSceneManifest;
     const manifest = {
       UIApplicationSupportsMultipleScenes: false,
