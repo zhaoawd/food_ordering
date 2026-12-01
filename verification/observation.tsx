@@ -23,6 +23,10 @@ import {
 
 import { isVerificationBuild } from "@/verification/runtime";
 
+import { candidateObservationSession } from "./candidate-observation";
+
+const candidateSession = candidateObservationSession();
+const CANDIDATE_OBSERVATION_FILE = "autophone-candidate-ui-observation.json";
 const OBSERVATION_FILE = "autophone-ui-observation.json";
 const STATE_REVISION = 1;
 const SELECTION_RECEIPT_FILE = "autophone-ui-eval-selection-receipt.json";
@@ -151,6 +155,14 @@ async function publishObservation(): Promise<void> {
     },
     elements: sortedElements,
   };
+  const candidate = candidateSession.snapshot(payload);
+  await writeObservationFile(path, payload);
+  if (candidate && FileSystem.documentDirectory) {
+    await writeObservationFile(`${FileSystem.documentDirectory}${CANDIDATE_OBSERVATION_FILE}`, candidate);
+  }
+}
+
+async function writeObservationFile(path: string, payload: object): Promise<void> {
   const temporaryPath = `${path}.tmp`;
   await FileSystem.writeAsStringAsync(temporaryPath, `${JSON.stringify(payload, null, 2)}\n`);
   await FileSystem.deleteAsync(path, { idempotent: true });
@@ -203,10 +215,6 @@ export async function beginEvalObservationSession({
   if (selectionNonce.length === 0 || !/^[0-9a-f]{64}$/.test(registrySha256)) {
     throw new Error("selection receipt inputs are invalid");
   }
-  await resetObservationExport();
-  mutationEpoch = nextMutationEpoch;
-  const path = selectionReceiptPath();
-  if (!path) throw new Error("Documents directory is unavailable");
   const receipt = {
     schema_version: "ui-eval-selection-receipt/v1",
     mutation_id: mutationId,
@@ -214,13 +222,13 @@ export async function beginEvalObservationSession({
     nonce: selectionNonce,
     registry_sha256: registrySha256,
   };
-  const temporaryPath = `${path}.tmp`;
-  await FileSystem.writeAsStringAsync(
-    temporaryPath,
-    `${JSON.stringify(receipt, null, 2)}\n`,
-  );
-  await FileSystem.deleteAsync(path, { idempotent: true });
-  await FileSystem.moveAsync({ from: temporaryPath, to: path });
+  await candidateSession.begin(isVerificationBuild, receipt, async () => {
+    await resetObservationExport();
+    mutationEpoch = nextMutationEpoch;
+    const path = selectionReceiptPath();
+    if (!path) throw new Error("Documents directory is unavailable");
+    await writeObservationFile(path, receipt);
+  });
 }
 
 export async function resetObservationExport(): Promise<void> {
