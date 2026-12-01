@@ -48,6 +48,10 @@
         "stateId": "home.default.fixture-v1",
         "locale": "en-US"
       }
+    },
+    "updates": {
+      "enabled": false,
+      "checkAutomatically": "NEVER"
     }
   }
 }

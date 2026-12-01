@@ -112,7 +112,7 @@ function migrateAppDelegate(contents, language) {
     throw new Error('Expo 53 AppDelegate bootstrap differs; refuse incomplete scene migration');
   }
   return contents.replace(bootstrap, '    sceneLaunchOptions = launchOptions')
-    .replace('  // Linking API', sceneMethods + '\n  // Linking API') + sceneDelegate;
+    .replace('  // Linking API', [sceneMethods, '  // Linking API'].join('\n')) + sceneDelegate;
 }
 module.exports = function withAutophoneSceneLifecycle(config) {
   config = withAppDelegate(config, config => {
