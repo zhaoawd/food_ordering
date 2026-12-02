@@ -6,6 +6,8 @@ const { parseArgs } = require('node:util');
 const protocol = 'food-ordering-v2-ota/v1';
 const certificateFile = 'candidate-update-certificate.pem';
 const plugin = './verification/candidate-loader/withCandidateLoader';
+const cleanScene = './verification/withAutophoneSceneLifecycle';
+const candidateScene = './verification/candidate-loader/withCandidateSceneLifecycle';
 const manifestURL = 'http://192.168.64.1:8765/api/manifest';
 
 function configure(certificatePath, output) {
@@ -18,7 +20,8 @@ function configure(certificatePath, output) {
   const config = JSON.parse(fs.readFileSync(appPath));
   const expo = config.expo;
   if (expo.ios?.bundleIdentifier !== 'com.autophone.foodorderingdemo.v2' ||
-      expo.updates?.enabled !== false || expo.plugins.includes(plugin)) {
+      expo.updates?.enabled !== false || expo.plugins.includes(plugin) || expo.plugins.includes(candidateScene) ||
+      expo.plugins.filter(entry => entry === cleanScene).length !== 1) {
     throw new Error('Expected an unconfigured food_ordering_v2 clean source copy');
   }
   const pem = fs.readFileSync(certificatePath, 'utf8').trim();
@@ -49,6 +52,7 @@ function configure(certificatePath, output) {
       NSExceptionDomains: { '192.168.64.1': { NSExceptionAllowsInsecureHTTPLoads: true } }
     }
   };
+  expo.plugins[expo.plugins.indexOf(cleanScene)] = candidateScene;
   expo.plugins.push(plugin);
   const declaration = path.join(root, 'rn-native-build.json');
   const certTarget = path.join(root, certificateFile);

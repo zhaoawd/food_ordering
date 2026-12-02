@@ -42,12 +42,35 @@ test('a separate verification certificate changes the frozen runtime and the nat
   const runtime = configure(a.cert, appA);
   assert.notEqual(runtime, configure(b.cert, appB));
   const config = json(path.join(appA, 'app.json')).expo;
+  assert.ok(config.plugins.includes('./verification/candidate-loader/withCandidateSceneLifecycle'));
+  assert.ok(!config.plugins.includes('./verification/withAutophoneSceneLifecycle'));
   const bytes = fs.readFileSync(path.join(appA, config.updates.codeSigningCertificate));
   assert.equal(config.ios.infoPlist.AutophoneCandidateCertificateSHA256, createHash('sha256').update(bytes).digest('hex'));
   assert.match(runtime, /food-ordering-v2-sdk53-[a-f0-9]{64}$/);
   assert.deepEqual(json(path.join(appA, 'rn-native-build.json')), { architectures: ['arm64'] });
   assert.throws(() => configure(b.cert, appA), /unconfigured/);
   assert.throws(() => configure(a.cert, root), /isolated copy/);
+});
+
+test('candidate scene configuration rejects ordinary builds and incomplete signed update settings', t => {
+  const tmp = fixture(t);
+  const app = product(tmp);
+  const normal = json(path.join(app, 'app.json')).expo;
+  const withCandidateScene = require('../verification/candidate-loader/withCandidateSceneLifecycle');
+  assert.throws(() => withCandidateScene(normal), /signed verification shell/);
+  configure(certificate(tmp, 'checked').cert, app);
+  const configured = json(path.join(app, 'app.json')).expo;
+  for (const change of [
+    config => { config.ios.bundleIdentifier = 'other.app'; },
+    config => { delete config.ios.infoPlist.AutophoneCandidateLoaderProtocol; },
+    config => { config.updates.enabled = false; },
+    config => { delete config.updates.codeSigningCertificate; },
+    config => { config.updates.codeSigningMetadata.alg = 'unsupported'; },
+  ]) {
+    const modified = structuredClone(configured);
+    change(modified);
+    assert.throws(() => withCandidateScene(modified), /signed verification shell/);
+  }
 });
 
 test('Expo SDK 53 prebuild emits distinct Clean Release and signed candidate iOS configurations', t => {
@@ -61,7 +84,7 @@ test('Expo SDK 53 prebuild emits distinct Clean Release and signed candidate iOS
   for (const app of [clean, shell, distribution]) {
     const verify = app !== distribution;
     execFileSync(path.join(root, 'node_modules/.bin/expo'), ['prebuild', '--platform', 'ios', '--no-install',
-      '--template', path.join(tmp, name)], { cwd: app, env: { ...env, EXPO_PUBLIC_AUTOPHONE_VERIFICATION: verify ? '1' : '0' }, stdio: 'pipe' });
+      '--template', path.join(tmp, name)], { cwd: app, env: { ...env, EXPO_PUBLIC_AUTOPHONE_VERIFICATION: app === clean ? '1' : '0' }, stdio: 'pipe' });
     const ios = path.join(app, 'ios');
     const target = fs.readdirSync(ios).map(n => path.join(ios, n)).find(n => fs.existsSync(path.join(n, 'AppDelegate.swift')));
     const info = plist.parse(fs.readFileSync(path.join(target, 'Info.plist'), 'utf8'));
