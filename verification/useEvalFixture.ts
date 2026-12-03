@@ -26,6 +26,7 @@ type EvalFixtureState =
       addressStateId: string | null;
       preferencesStateId: string | null;
       cartStateId: string | null;
+      offerCalibration: { stateId: string; buttonOffsetPt: number } | null;
       couponStateId: string | null;
     }>;
 

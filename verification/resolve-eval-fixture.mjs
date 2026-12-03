@@ -145,6 +145,12 @@ function applyRuntimePatch(baselineFixture, runtimePatch) {
   return fixture;
 }
 
+const offerCalibrationPositions = new Map([
+  ["home.offer.calibration-normal-v1", 0],
+  ["home.offer.calibration-partial-v1", 21],
+  ["home.offer.calibration-offscreen-v1", 106],
+]);
+
 export function resolveEvalFixture({ selectionJson, registry, baselineFixture }) {
   const selection = JSON.parse(selectionJson);
   if (
@@ -192,6 +198,18 @@ export function resolveEvalFixture({ selectionJson, registry, baselineFixture })
     ? selection.state_id
     : null;
 
+  let offerCalibration = null;
+  if (typeof selection.state_id === "string" && selection.state_id.startsWith("home.offer.")) {
+    const buttonOffsetPt = offerCalibrationPositions.get(selection.state_id);
+    if (buttonOffsetPt === undefined) {
+      throw new Error(`unknown offer calibration state_id: ${selection.state_id}`);
+    }
+    if (selection.mutation_id !== baselineMutationId) {
+      throw new Error("offer calibration requires the baseline mutation");
+    }
+    offerCalibration = { stateId: selection.state_id, buttonOffsetPt };
+  }
+
   let fixture = baselineFixture;
   let mutationEpoch = 0;
   if (selection.mutation_id !== baselineMutationId) {
@@ -218,7 +236,8 @@ export function resolveEvalFixture({ selectionJson, registry, baselineFixture })
     registrySha256: registry.projection_sha256,
     addressStateId,
     preferencesStateId,
-    cartStateId,
+    cartStateId: offerCalibration ? "cart.empty.fixture-v1" : cartStateId,
+    offerCalibration,
     couponStateId: [
       "coupons.default.fixture-v1",
       "coupons.selected.fixture-v1",

@@ -8,6 +8,7 @@ import {
   ObservedText,
   ObservedView,
 } from "@/verification/observation";
+import { OfferCalibrationBanner } from "@/verification/OfferCalibrationBanner";
 import { useFoodOrderingEvalFixture } from "@/verification/useEvalFixture";
 
 import { addresses, useAddressStore } from "@/store/address.store";
@@ -180,7 +181,7 @@ export default function Index() {
 
   return (
     <SafeAreaView edges={["top"]} style={styles.screen} testID="home.root">
-      <View style={styles.intro}>
+      <View style={[styles.intro, evaluation.offerCalibration && styles.offerIntro]}>
         <View style={styles.headerActions}>
           <ObservedPressable
             stableId="home.header.location"
@@ -226,6 +227,12 @@ export default function Index() {
             </ObservedView>
           </ObservedPressable>
         </View>
+        {evaluation.offerCalibration && (
+          <OfferCalibrationBanner
+            buttonOffsetPt={evaluation.offerCalibration.buttonOffsetPt}
+            onPress={() => router.push("/cart")}
+          />
+        )}
         <ObservedText
           stableId="home.brand.wordmark"
           sourceRef={sourceRef}
@@ -484,6 +491,7 @@ export default function Index() {
 const styles = StyleSheet.create({
   screen: { backgroundColor: "#FFF8EF", flex: 1 },
   intro: { height: 195, paddingHorizontal: 21 },
+  offerIntro: { height: "auto", paddingBottom: 16 },
   headerActions: {
     height: 44,
     marginHorizontal: -3,
