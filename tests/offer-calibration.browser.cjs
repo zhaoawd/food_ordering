@@ -57,16 +57,21 @@ async function bundleHome() {
   return result.outputFiles[0].text;
 }
 
-test("430 pt home renders the same four sibling anchors in the three calibration states", async (t) => {
+test("430 pt home renders four sibling anchors in the formal and calibration states", async (t) => {
   const content = await bundleHome();
   const browser = await chromium.launch();
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 430, height: 932 }, deviceScaleFactor: 3 });
-  for (const [variant, expectedButtonLeft] of [["normal", 333], ["partial", 354], ["offscreen", 439]]) {
-    await t.test(variant, async () => {
+  for (const [stateId, expectedButtonLeft] of [
+    ["home.offer.fixture-v1", 333],
+    ["home.offer.calibration-normal-v1", 333],
+    ["home.offer.calibration-partial-v1", 354],
+    ["home.offer.calibration-offscreen-v1", 439],
+  ]) {
+    await t.test(stateId, async () => {
       await page.goto("about:blank");
       await page.setContent('<style>html,body,#app{margin:0;width:100%;height:100%}#app{display:flex;flex-direction:column}</style><div id="app"></div>');
-      await page.evaluate(v => { window.calibrationId = "home.offer.calibration-" + v + "-v1"; }, variant);
+      await page.evaluate(id => { window.calibrationId = id; }, stateId);
       await page.addScriptTag({ content });
       const anchor = (name) => page.getByTestId("home.offer." + name);
       await anchor("copy").waitFor({timeout:2000});

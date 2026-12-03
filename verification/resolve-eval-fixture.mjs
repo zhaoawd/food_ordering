@@ -145,7 +145,8 @@ function applyRuntimePatch(baselineFixture, runtimePatch) {
   return fixture;
 }
 
-const offerCalibrationPositions = new Map([
+const offerButtonOffsets = new Map([
+  ["home.offer.fixture-v1", 0],
   ["home.offer.calibration-normal-v1", 0],
   ["home.offer.calibration-partial-v1", 21],
   ["home.offer.calibration-offscreen-v1", 106],
@@ -200,12 +201,12 @@ export function resolveEvalFixture({ selectionJson, registry, baselineFixture })
 
   let offerCalibration = null;
   if (typeof selection.state_id === "string" && selection.state_id.startsWith("home.offer.")) {
-    const buttonOffsetPt = offerCalibrationPositions.get(selection.state_id);
+    const buttonOffsetPt = offerButtonOffsets.get(selection.state_id);
     if (buttonOffsetPt === undefined) {
-      throw new Error(`unknown offer calibration state_id: ${selection.state_id}`);
+      throw new Error(`unknown offer state_id: ${selection.state_id}`);
     }
     if (selection.mutation_id !== baselineMutationId) {
-      throw new Error("offer calibration requires the baseline mutation");
+      throw new Error("offer states require the baseline mutation");
     }
     offerCalibration = { stateId: selection.state_id, buttonOffsetPt };
   }
