@@ -1,0 +1,263 @@
+{
+  "adapter": "external-design-bundle:figma/v1",
+  "artifacts": [
+    {
+      "path": "reference.png",
+      "role": "reference",
+      "sha256": "a1fd41c7c3f1fef9268a6f78064c9ca36ba48b31c40189e4bec77803394eb8fa"
+    },
+    {
+      "path": "external-design-bundle.json",
+      "role": "prototype",
+      "sha256": "97c0eec598853d2c2f17f82bd0b514400e58f55838ad214962697b5ebb7a256b"
+    },
+    {
+      "path": "measured-geometry.json",
+      "role": "geometry",
+      "sha256": "e56985348be0be84cdb9ed859e509e665d260419499e829ced0a65f84c3898da"
+    },
+    {
+      "path": "state-fixture.json",
+      "role": "fixture",
+      "sha256": "f5cc209d733a200fa121a254054bd989b29e1f0192c537c63390e4ca1754e369"
+    },
+    {
+      "path": "external_artifacts/source/nodes.json",
+      "role": "asset",
+      "sha256": "53328ac4fe9a01c1e44be28c74d22464d732eba7455c636dd47aaea5dae67005"
+    },
+    {
+      "path": "external_artifacts/source/mapping.json",
+      "role": "mapping",
+      "sha256": "25c582d85815663ab739d8d7a7516287b42ee8e8f6926690bccb799343fc6b23"
+    }
+  ],
+  "comparison_policy": {
+    "exclusion_regions": [
+      {
+        "height": 132,
+        "reason": "outside the two banner background samples",
+        "width": 430,
+        "x": 0,
+        "y": 0
+      },
+      {
+        "height": 756,
+        "reason": "outside the two banner background samples",
+        "width": 430,
+        "x": 0,
+        "y": 176
+      },
+      {
+        "height": 44,
+        "reason": "outside the two banner background samples",
+        "width": 23,
+        "x": 0,
+        "y": 132
+      },
+      {
+        "height": 44,
+        "reason": "outside the two banner background samples",
+        "width": 370,
+        "x": 30,
+        "y": 132
+      },
+      {
+        "height": 44,
+        "reason": "outside the two banner background samples",
+        "width": 23,
+        "x": 407,
+        "y": 132
+      }
+    ],
+    "pixel_scope": "full_image"
+  },
+  "elastic_boxes": [
+    {
+      "horizontal": "FILL",
+      "stable_id": "home.offer.banner",
+      "vertical": "HUG"
+    },
+    {
+      "horizontal": "FILL",
+      "stable_id": "home.offer.copy",
+      "vertical": "HUG"
+    },
+    {
+      "horizontal": "FIXED",
+      "stable_id": "home.offer.button",
+      "vertical": "FIXED"
+    },
+    {
+      "horizontal": "FIXED",
+      "stable_id": "home.offer.icon",
+      "vertical": "FIXED"
+    }
+  ],
+  "elements": [
+    {
+      "node_id": "2:25",
+      "properties": [
+        {
+          "property": "visible",
+          "value": "true"
+        },
+        {
+          "property": "frame.x",
+          "value": "18"
+        }
+      ],
+      "stable_id": "home.offer.banner"
+    },
+    {
+      "node_id": "2:28",
+      "properties": [
+        {
+          "property": "visible",
+          "value": "true"
+        },
+        {
+          "property": "text",
+          "value": "活动期间，指定餐品满四十元可减五元。可继续挑选喜欢的餐品，凑单后在购物袋查看本单优惠明细。"
+        }
+      ],
+      "stable_id": "home.offer.copy"
+    },
+    {
+      "node_id": "2:29",
+      "properties": [
+        {
+          "property": "visible",
+          "value": "true"
+        },
+        {
+          "property": "frame.width",
+          "value": "66"
+        },
+        {
+          "property": "frame.height",
+          "value": "32"
+        },
+        {
+          "property": "text",
+          "value": "去凑单"
+        }
+      ],
+      "stable_id": "home.offer.button"
+    },
+    {
+      "node_id": "2:26",
+      "properties": [
+        {
+          "property": "visible",
+          "value": "true"
+        },
+        {
+          "property": "frame.width",
+          "value": "24"
+        },
+        {
+          "property": "frame.height",
+          "value": "24"
+        }
+      ],
+      "stable_id": "home.offer.icon"
+    }
+  ],
+  "frame_size": {
+    "height": 932,
+    "width": 430
+  },
+  "layout_constraints": [
+    {
+      "boxes": [
+        "home.offer.icon",
+        "home.offer.banner"
+      ],
+      "id": "icon-inside-banner",
+      "kind": "inside_with_inset",
+      "measurement": "native_pixel_edges_v1",
+      "parameters": {
+        "insets": [
+          12,
+          12,
+          12,
+          12
+        ]
+      }
+    },
+    {
+      "boxes": [
+        "home.offer.copy",
+        "home.offer.banner"
+      ],
+      "id": "copy-inside-banner",
+      "kind": "inside_with_inset",
+      "measurement": "native_pixel_edges_v1",
+      "parameters": {
+        "insets": [
+          12,
+          12,
+          12,
+          12
+        ]
+      }
+    },
+    {
+      "boxes": [
+        "home.offer.button",
+        "home.offer.banner"
+      ],
+      "id": "button-inside-banner",
+      "kind": "inside_with_inset",
+      "measurement": "native_pixel_edges_v1",
+      "parameters": {
+        "insets": [
+          12,
+          12,
+          12,
+          12
+        ]
+      }
+    },
+    {
+      "boxes": [
+        "home.offer.icon",
+        "home.offer.copy"
+      ],
+      "id": "icon-before-copy",
+      "kind": "horizontal_order_no_overlap",
+      "measurement": "native_pixel_edges_v1",
+      "parameters": {
+        "min_gap": 8
+      }
+    },
+    {
+      "boxes": [
+        "home.offer.copy",
+        "home.offer.button"
+      ],
+      "id": "copy-before-button",
+      "kind": "horizontal_order_no_overlap",
+      "measurement": "native_pixel_edges_v1",
+      "parameters": {
+        "min_gap": 8
+      }
+    }
+  ],
+  "mapping_gaps": [],
+  "node_scope": [
+    "2:25",
+    "2:28",
+    "2:29",
+    "2:26"
+  ],
+  "scale": 3,
+  "schema_version": "structured-design-package/v2",
+  "screen_id": "home",
+  "state_id": "home.offer.fixture-v1",
+  "toolchain": {
+    "compiler": "figma",
+    "packer": "autophone-external-design-adapter/v1"
+  }
+}

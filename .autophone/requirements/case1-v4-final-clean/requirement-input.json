@@ -1,0 +1,206 @@
+{
+  "app": "food_ordering_v2",
+  "baseline": null,
+  "branch": "autophone/req-case1-v4-final-clean",
+  "design_package": {
+    "adapter": "external-design-bundle:figma/v1",
+    "element_count": 4,
+    "frame_size": {
+      "height": 932,
+      "width": 430
+    },
+    "manifest_sha256": "35dc96f0849198efe3f524b9728adb16791006080c628038b038b25209628242",
+    "origin": {
+      "path": "experiments/case1-machine-handoff/design-input-v4/package",
+      "repo": "autophone"
+    },
+    "role": "design_source",
+    "root": "design",
+    "scale": 3,
+    "schema_version": "structured-design-package/v2",
+    "stable_ids": [
+      "home.offer.banner",
+      "home.offer.button",
+      "home.offer.copy",
+      "home.offer.icon"
+    ]
+  },
+  "expectation": {
+    "clauses": [],
+    "comparison_policy": {
+      "exclusion_regions": [
+        {
+          "height": 132,
+          "reason": "outside the two banner background samples",
+          "width": 430,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "height": 756,
+          "reason": "outside the two banner background samples",
+          "width": 430,
+          "x": 0,
+          "y": 176
+        },
+        {
+          "height": 44,
+          "reason": "outside the two banner background samples",
+          "width": 23,
+          "x": 0,
+          "y": 132
+        },
+        {
+          "height": 44,
+          "reason": "outside the two banner background samples",
+          "width": 370,
+          "x": 30,
+          "y": 132
+        },
+        {
+          "height": 44,
+          "reason": "outside the two banner background samples",
+          "width": 23,
+          "x": 407,
+          "y": 132
+        }
+      ],
+      "frame_tolerance_pt": 0.5,
+      "max_changed_pixel_ratio": 0.0025,
+      "pixel_channel_tolerance": 0,
+      "pixel_scope": "full_image"
+    },
+    "design_package_sha256": "35dc96f0849198efe3f524b9728adb16791006080c628038b038b25209628242",
+    "kind": "structured",
+    "noise_baseline": {
+      "path": "expectation/noise-baseline-v1.json",
+      "sha256": "4b31d84d5d195ae7d529f9148e7839f64db9a3f0e23f288402ac6bdb35802c6a"
+    },
+    "property_channels": "sha256:21e0fac5cd4a0093d41a780c9ece36efae8b4b3b5cbc7d85bea3af586e350b80",
+    "reference": {
+      "path": "expectation/expected-full.png",
+      "sha256": "a1fd41c7c3f1fef9268a6f78064c9ca36ba48b31c40189e4bec77803394eb8fa"
+    },
+    "region_mappings": {
+      "full": {
+        "coordinate_space": "screen_points",
+        "frame": {
+          "height": 932,
+          "width": 430,
+          "x": 0,
+          "y": 0
+        },
+        "scale": 3,
+        "stable_ids": [
+          "$screen"
+        ]
+      }
+    },
+    "regions": [
+      "full"
+    ],
+    "required_property_policy": "production-v1",
+    "role": "executable_expectation",
+    "unverifiable_clauses": []
+  },
+  "files": [
+    {
+      "bytes": 205,
+      "kind": "requirement_document",
+      "origin": "authored",
+      "path": "requirement.md",
+      "purpose": "需求原文。页面上传的就是这个文件，建单时冻结成需求单的原始输入快照。",
+      "sha256": "dfc587745152603077283f504d910592ff09f36dc548bc74541447d6b51c9fe9"
+    },
+    {
+      "bytes": 5774,
+      "kind": "design_package_manifest",
+      "origin": "compiled",
+      "path": "design/design-package.json",
+      "purpose": "设计源包身份与清单：屏/状态、frame、scale、逐元素属性和比较策略。它用于设计追溯，不作为本轮机器可执行期望。",
+      "sha256": "35dc96f0849198efe3f524b9728adb16791006080c628038b038b25209628242"
+    },
+    {
+      "bytes": 6490,
+      "kind": "design_external_bundle",
+      "origin": "authored",
+      "path": "design/external-design-bundle.json",
+      "purpose": "外部设计包的原始清单，记录设计来源与节点属性。",
+      "sha256": "97c0eec598853d2c2f17f82bd0b514400e58f55838ad214962697b5ebb7a256b"
+    },
+    {
+      "bytes": 2064,
+      "kind": "design_external_mapping",
+      "origin": "authored",
+      "path": "design/external_artifacts/source/mapping.json",
+      "purpose": "外部设计节点与验收标识之间的映射。",
+      "sha256": "25c582d85815663ab739d8d7a7516287b42ee8e8f6926690bccb799343fc6b23"
+    },
+    {
+      "bytes": 18403,
+      "kind": "design_external_asset",
+      "origin": "authored",
+      "path": "design/external_artifacts/source/nodes.json",
+      "purpose": "外部设计包声明的资源，包括导出的设计节点。",
+      "sha256": "53328ac4fe9a01c1e44be28c74d22464d732eba7455c636dd47aaea5dae67005"
+    },
+    {
+      "bytes": 1167,
+      "kind": "design_measured_geometry",
+      "origin": "compiled",
+      "path": "design/measured-geometry.json",
+      "purpose": "打包时测得的节点几何（`measured-geometry.json`）：设计锁定前的容器样式准入预检据此在参考图上定位元素边界。由打包器生成，不手工编辑。",
+      "sha256": "e56985348be0be84cdb9ed859e509e665d260419499e829ced0a65f84c3898da"
+    },
+    {
+      "bytes": 77896,
+      "kind": "design_reference_image",
+      "origin": "rendered",
+      "path": "design/reference.png",
+      "purpose": "设计参考图：由编译原型渲染，尺寸由设计包的 frame_size 与 scale 决定。声明 comparison_mask 时，它应用遮罩，评审使用遮罩前的 review-reference.png；未声明遮罩时，它也用于设计评审。本轮比较使用 expectation 声明的参考图。",
+      "sha256": "a1fd41c7c3f1fef9268a6f78064c9ca36ba48b31c40189e4bec77803394eb8fa"
+    },
+    {
+      "bytes": 292,
+      "kind": "design_state_fixture",
+      "origin": "authored",
+      "path": "design/state-fixture.json",
+      "purpose": "设计原始内容：Fixture Spec，业务状态的独立真源（选项、列表、文案样例）。",
+      "sha256": "f5cc209d733a200fa121a254054bd989b29e1f0192c537c63390e4ca1754e369"
+    },
+    {
+      "bytes": 77896,
+      "kind": "expectation_reference_image",
+      "origin": "rendered",
+      "path": "expectation/expected-full.png",
+      "purpose": "机器可执行期望的参考图。structured 类型必须与设计参考图逐字节一致；prd 类型使用已冻结的运行时参考图。",
+      "sha256": "a1fd41c7c3f1fef9268a6f78064c9ca36ba48b31c40189e4bec77803394eb8fa"
+    },
+    {
+      "bytes": 4659,
+      "kind": "expectation_noise_baseline",
+      "origin": "compiled",
+      "path": "expectation/noise-baseline-v1.json",
+      "purpose": "机器可执行期望的噪声基线。由同一干净构建的重复采样计算，限定允许的视觉残差。",
+      "sha256": "4b31d84d5d195ae7d529f9148e7839f64db9a3f0e23f288402ac6bdb35802c6a"
+    }
+  ],
+  "packed_at": "2026-12-04T16:09:37Z",
+  "packed_by": "workflow input pack",
+  "requirement_document": {
+    "media_type": "text/markdown",
+    "path": "requirement.md",
+    "sha256": "dfc587745152603077283f504d910592ff09f36dc548bc74541447d6b51c9fe9"
+  },
+  "requirement_key": "case1-v4-final-clean",
+  "round_role": "delivery",
+  "schema_version": "requirement-input-package/v1",
+  "screen_id": "home",
+  "sequence": 1,
+  "state_id": "home.offer.fixture-v1",
+  "title": "Case 1 首页优惠横幅独立最终 Clean 验收",
+  "upstream": {
+    "commit_sha": "881b8832f9fa7d4f8b60ea73f63a5d202db5bed5",
+    "source_url": "https://github.com/adrianhajdin/food_ordering"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "data": {
+    "cart_count": 0,
+    "copy": "活动期间，指定餐品满四十元可减五元。可继续挑选喜欢的餐品，凑单后在购物袋查看本单优惠明细。"
+  },
+  "schema_version": "fixture-spec/v1",
+  "screen_id": "home",
+  "state_id": "home.offer.fixture-v1"
+}

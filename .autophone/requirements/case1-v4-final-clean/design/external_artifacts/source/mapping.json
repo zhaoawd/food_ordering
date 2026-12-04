@@ -1,0 +1,79 @@
+{
+  "comparison_policy": {
+    "exclusion_regions": [
+      {
+        "height": 132,
+        "reason": "outside the two banner background samples",
+        "width": 430,
+        "x": 0,
+        "y": 0
+      },
+      {
+        "height": 756,
+        "reason": "outside the two banner background samples",
+        "width": 430,
+        "x": 0,
+        "y": 176
+      },
+      {
+        "height": 44,
+        "reason": "outside the two banner background samples",
+        "width": 23,
+        "x": 0,
+        "y": 132
+      },
+      {
+        "height": 44,
+        "reason": "outside the two banner background samples",
+        "width": 370,
+        "x": 30,
+        "y": 132
+      },
+      {
+        "height": 44,
+        "reason": "outside the two banner background samples",
+        "width": 23,
+        "x": 407,
+        "y": 132
+      }
+    ],
+    "pixel_scope": "full_image"
+  },
+  "elements": {
+    "banner": {
+      "node_id": "2:25",
+      "stable_id": "home.offer.banner"
+    },
+    "button": {
+      "node_id": "2:29",
+      "stable_id": "home.offer.button"
+    },
+    "copy": {
+      "node_id": "2:28",
+      "stable_id": "home.offer.copy"
+    },
+    "icon": {
+      "node_id": "2:26",
+      "stable_id": "home.offer.icon"
+    }
+  },
+  "file_key": "44cxkbOK3V3cVnZNX4l36R",
+  "fixture": {
+    "data": {
+      "cart_count": 0,
+      "copy": "活动期间，指定餐品满四十元可减五元。可继续挑选喜欢的餐品，凑单后在购物袋查看本单优惠明细。"
+    },
+    "schema_version": "fixture-spec/v1",
+    "screen_id": "home",
+    "state_id": "home.offer.fixture-v1"
+  },
+  "frame_id": "2:20",
+  "layout_measurement": "native_pixel_edges_v1",
+  "nodes_sha256": "53328ac4fe9a01c1e44be28c74d22464d732eba7455c636dd47aaea5dae67005",
+  "reference_sha256": "a1fd41c7c3f1fef9268a6f78064c9ca36ba48b31c40189e4bec77803394eb8fa",
+  "scale": 3,
+  "screen_id": "home",
+  "source_kind": "figma-plugin-properties/v1",
+  "state_id": "home.offer.fixture-v1",
+  "version": "sha256:53328ac4fe9a01c1e44be28c74d22464d732eba7455c636dd47aaea5dae67005"
+}

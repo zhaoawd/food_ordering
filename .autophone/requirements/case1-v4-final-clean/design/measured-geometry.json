@@ -1,0 +1,53 @@
+{
+  "elements": [
+    {
+      "frame": {
+        "height": 86.0,
+        "width": 394.0,
+        "x": 18.0,
+        "y": 111.0
+      },
+      "role": "container",
+      "stable_id": "home.offer.banner"
+    },
+    {
+      "frame": {
+        "height": 60.0,
+        "width": 262.0,
+        "x": 63.0,
+        "y": 124.0
+      },
+      "role": "text",
+      "stable_id": "home.offer.copy",
+      "text": "活动期间，指定餐品满四十元可减五元。可继续挑选喜欢的餐品，凑单后在购物袋查看本单优惠明细。"
+    },
+    {
+      "frame": {
+        "height": 32.0,
+        "width": 66.0,
+        "x": 333.0,
+        "y": 138.0
+      },
+      "role": "button",
+      "stable_id": "home.offer.button",
+      "text": "去凑单"
+    },
+    {
+      "frame": {
+        "height": 24.0,
+        "width": 24.0,
+        "x": 31.0,
+        "y": 142.0
+      },
+      "role": "image",
+      "stable_id": "home.offer.icon"
+    }
+  ],
+  "frame_size": {
+    "height": 932,
+    "width": 430
+  },
+  "reference_sha256": "a1fd41c7c3f1fef9268a6f78064c9ca36ba48b31c40189e4bec77803394eb8fa",
+  "scale": 3,
+  "schema_version": "prototype-measured-geometry/v1"
+}
